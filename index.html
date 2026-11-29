@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Phnom Penh Wellness & Life Care Center - 프놈펜 웰니스 & 라이프 케어 센터</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f2f7f4',
+                            100: '#e1ede6',
+                            500: '#437d5f',
+                            700: '#35694f',
+                            800: '#2A5C43', // Deep Sage Green (Primary)
+                            900: '#1e4230',
+                        },
+                        gold: {
+                            400: '#e6c865',
+                            500: '#D4AF37', // Warm Gold (Secondary Accent)
+                            600: '#b89428',
+                        },
+                        linen: '#F9F8F3', // Soft Linen Background
+                        charcoal: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KH', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            background-color: #F9F8F3;
+            color: #1F2937;
+            -webkit-tap-highlight-color: transparent;
+            word-break: keep-all;           /* 한글 단어 중간에서 줄바꿈 방지 */
+            overflow-wrap: break-word;
+        }
+        .glass-header {
+            background: rgba(42, 92, 67, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B89428 100%);
+        }
+        .sage-gradient {
+            background: linear-gradient(135deg, #2A5C43 0%, #1E4230 100%);
+        }
+        /* Touch friendly buttons */
+        .btn-touch {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 헤더에 가려지지 않도록 앵커 이동 위치 보정 */
+        section[id] { scroll-margin-top: 64px; }
+        @media (min-width: 768px) { section[id] { scroll-margin-top: 80px; } }
+
+        /* 입력창 글자 16px (모바일 자동 확대 방지) */
+        input, select, textarea { font-size: 16px; }
+
+        /* 하단 고정바: 갤럭시/아이폰 제스처바 안전 영역 */
+        .mobile-bar { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+
+        /* ====== 제목 글자 크기: 화면 폭에 맞춰 자동 조정 (폰) ====== */
+        .hero-title   { text-wrap: balance; }
+        .section-title{ text-wrap: balance; }
+
+        @media (max-width: 639px) {
+            .hero-title {
+                font-size: clamp(1.2rem, 6.4vw, 2.1rem) !important;
+                line-height: 1.3 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-title .nowrap-m { white-space: nowrap; }
+            .hero-desc  { font-size: 0.95rem !important; line-height: 1.7 !important; }
+            .hero-badge { font-size: 0.68rem !important; letter-spacing: 0 !important; padding: 0.4rem 0.8rem !important; }
+            .section-title {
+                font-size: clamp(1.2rem, 5.6vw, 1.75rem) !important;
+                line-height: 1.35 !important;
+                letter-spacing: -0.02em;
+            }
+            .section-sub  { font-size: 0.9rem !important; }
+            .card-title   { font-size: 1.1rem !important; }
+            .price-title  { font-size: 1.25rem !important; }
+            .strip-label  { font-size: 0.68rem !important; }
+            .strip-value  { font-size: 0.78rem !important; letter-spacing: -0.02em; }
+            .footer-brand { font-size: 0.95rem !important; }
+            .hero-btn     { font-size: 1rem !important; padding: 0.85rem 1.25rem !important; }
+        }
+        /* 태블릿 (iPad / Galaxy Tab) */
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .hero-title   { font-size: clamp(2.1rem, 5.6vw, 3rem) !important; line-height: 1.25 !important; }
+            .hero-title .nowrap-m { white-space: nowrap; }
+            .section-title{ font-size: clamp(1.7rem, 4.2vw, 2.2rem) !important; }
+        }
+
+        /* ===== 다국어(KO / EN / KM) 보조 스타일 ===== */
+        .dnav-en { display: none; }
+        @media (min-width: 1280px) { .dnav-en { display: inline; } }
+        html:not([lang="ko"]) body { word-break: normal; }
+        html:not([lang="ko"]) .nowrap-m { white-space: normal !important; }
+        html[lang="km"] body { font-family: 'Noto Sans Khmer', 'Inter', sans-serif; line-height: 1.75; }
+        html[lang="km"] * { letter-spacing: normal !important; }
+        html[lang="km"] .hero-title,
+        html[lang="km"] .section-title { line-height: 1.55 !important; }
+        html[lang="km"] .hero-desc { line-height: 1.9 !important; }
+        #lang-menu button:focus-visible, #lang-btn:focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; }
+
+        /* ===== 화면 전체보기 / 맨위 / 맨아래 플로팅 버튼 ===== */
+        .float-tools {
+            position: fixed;
+            right: 12px;
+            bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); /* 모바일 하단 고정바 위 */
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .float-btn {
+            width: 44px; height: 44px;
+            border-radius: 9999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            background: rgba(42, 92, 67, 0.55);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            transition: background .2s, opacity .2s, transform .15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .float-btn:hover { background: rgba(42, 92, 67, 0.9); }
+        .float-btn:active { transform: scale(0.93); }
+        .float-btn:focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; }
+        .float-btn.is-dim { opacity: 0.35; }
+        @media (min-width: 768px) {
+            .float-tools { right: 24px; bottom: 24px; gap: 12px; }
+            .float-btn { width: 48px; height: 48px; font-size: 1.05rem; }
+        }
+
+        /* ===== 더인사이드 허브로 돌아가기 ===== */
+        .back-inside { flex-shrink: 0; }
+        .back-inside:focus-visible, .back-bar:focus-visible { outline: 2px solid #D4AF37; outline-offset: -2px; }
+        /* 폰·태블릿: 헤더 아래 안내 줄 (헤더가 fixed 이므로 본문 시작 위치를 그만큼 내림) */
+        :root { --bar-h: 2.25rem; }
+        .back-bar {
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            height: var(--bar-h);
+            background: rgba(30, 66, 48, 0.98);
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #e6c865; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+            transition: background .2s;
+        }
+        .back-bar:hover { background: #2A5C43; }
+        @media (min-width: 1024px) { .back-bar { display: none !important; } }
+        @media (max-width: 1023px) {
+            main { padding-top: calc(4rem + var(--bar-h)) !important; }
+            section[id] { scroll-margin-top: calc(4rem + var(--bar-h)); }
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            main { padding-top: calc(5rem + var(--bar-h)) !important; }
+            section[id] { scroll-margin-top: calc(5rem + var(--bar-h)); }
+        }
+        /* 데스크톱: 메뉴 간격을 살짝 줄여 헤더가 한 줄로 유지되게 함 */
+        @media (min-width: 1280px) { header nav > a + a { margin-left: 1.25rem !important; } }
+        /* 좁은 폰(360px대): 로고 영역을 살짝 줄여 한 줄 유지 */
+        @media (max-width: 399px) {
+            header .brand-name { font-size: 0.85rem; white-space: nowrap; }
+            header .brand-sub { font-size: 9px; letter-spacing: 0.06em; white-space: nowrap; }
+            header .brand-badge { width: 2.125rem; height: 2.125rem; font-size: 1rem; }
+            header a[href="#home"] > * + * { margin-left: 0.5rem !important; }
+            header #lang-btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+            header #mobile-menu-btn { padding: 0.375rem; }
+        }
+        /* 360px 이하 · 갤럭시 폴드 커버 화면(약 344px) 등 아주 좁은 폭 */
+        @media (max-width: 379px) {
+            header > div.max-w-7xl { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+            header #lang-btn .fa-chevron-down { display: none; }
+            .back-inside { width: 2rem; }
+        }
+        @media (max-width: 339px) {
+            header .brand-name { font-size: 0.72rem; }
+            header .brand-sub { font-size: 8px; letter-spacing: 0.04em; }
+            header .brand-badge { width: 1.875rem; height: 1.875rem; font-size: 0.9rem; }
+            header .flex.items-center.gap-2 { gap: 0.375rem; }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800 pb-20 md:pb-0">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center space-x-3">
+                    <div class="brand-badge w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center text-sage-800 font-bold text-xl shadow-inner">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <span class="brand-name font-bold text-base md:text-xl tracking-tight block leading-none text-white">WELLNESS & LIFE</span>
+                        <span class="brand-sub text-[10px] md:text-xs text-gold-400 font-medium tracking-widest uppercase block mt-1">Phnom Penh Center</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 text-sm font-medium">
+                    <a href="#home" class="hover:text-gold-400 transition-colors py-2">홈<span class="dnav-en"> (Home)</span></a>
+                    <a href="#services" class="hover:text-gold-400 transition-colors py-2">케어 서비스<span class="dnav-en"> (Services)</span></a>
+                    <a href="#pricing" class="hover:text-gold-400 transition-colors py-2">가격표<span class="dnav-en"> (Pricing)</span></a>
+                    <a href="#booking" class="hover:text-gold-400 transition-colors py-2">예약하기<span class="dnav-en"> (Reservation)</span></a>
+                    <a href="#location" class="hover:text-gold-400 transition-colors py-2">오시는 길<span class="dnav-en"> (Location)</span></a>
+                </nav>
+
+                <!-- Right side: language + phone + mobile menu -->
+                <div class="flex items-center gap-2">
+                    <div class="relative" id="lang-wrap">
+                        <button id="lang-btn" type="button" class="btn-touch gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full border border-gold-500/70 text-gold-400 text-xs md:text-sm font-semibold hover:bg-gold-500 hover:text-sage-900 transition-colors" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+                            <i class="fa-solid fa-globe"></i><span id="lang-current">KO</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white text-charcoal rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50">
+                            <button type="button" data-lang="ko" class="lang-opt w-full text-left px-4 py-3 text-sm hover:bg-sage-50 flex items-center justify-between"><span>한국어</span><i class="fa-solid fa-check text-sage-800 hidden"></i></button>
+                            <button type="button" data-lang="en" class="lang-opt w-full text-left px-4 py-3 text-sm hover:bg-sage-50 flex items-center justify-between border-t border-gray-100"><span>English</span><i class="fa-solid fa-check text-sage-800 hidden"></i></button>
+                            <button type="button" data-lang="km" class="lang-opt w-full text-left px-4 py-3 text-sm hover:bg-sage-50 flex items-center justify-between border-t border-gray-100"><span>ភាសាខ្មែរ</span><i class="fa-solid fa-check text-sage-800 hidden"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 더인사이드 허브로 돌아가기 (데스크톱) -->
+                    <div class="hidden lg:block">
+                        <a href="https://the-inside-hub.pages.dev/#home" id="back-inside" class="back-inside btn-touch gap-2 px-4 py-2 rounded-full border border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-sage-900 font-semibold text-sm transition-colors whitespace-nowrap" aria-label="더인사이드 허브로 돌아가기" title="더인사이드 허브로 돌아가기">
+                            <i class="fa-solid fa-arrow-left"></i><span>더인사이드 허브</span>
+                        </a>
+                    </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-gold-400 hover:text-white p-2 rounded-md focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 더인사이드 허브로 돌아가기 (폰·태블릿: 헤더 아래 안내 줄) -->
+        <a href="https://the-inside-hub.pages.dev/#home" id="back-inside-bar" class="back-bar" aria-label="더인사이드 허브로 돌아가기" title="더인사이드 허브로 돌아가기">
+            <i class="fa-solid fa-arrow-left"></i><span>더인사이드 허브</span>
+        </a>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sage-900 border-t border-sage-700 px-4 pt-3 pb-6 space-y-3">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-sage-800">홈<span> (Home)</span></a>
+            <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-sage-800">케어 서비스<span> (Services)</span></a>
+            <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-sage-800">가격표<span> (Pricing)</span></a>
+            <a href="#booking" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-sage-800">예약하기<span> (Reservation)</span></a>
+            <a href="#location" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-sage-800">오시는 길<span> (Location)</span></a>
+            <div class="pt-2">
+                <a href="tel:0967540424" class="btn-touch w-full py-3 rounded-xl bg-gold-500 text-sage-900 font-bold text-center justify-center">
+                    <i class="fa-solid fa-phone mr-2"></i> 전화 문의 (096 7540 424)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-16 md:pt-20">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative bg-sage-900 text-white overflow-hidden py-12 sm:py-16 md:py-24 lg:py-32">
+            <div class="absolute inset-0 opacity-25">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80" alt="Spa Wellness Background" class="w-full h-full object-cover">
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <div class="hero-badge inline-flex items-center space-x-2 bg-gold-500/20 border border-gold-500/40 rounded-full px-4 py-1.5 mb-5 sm:mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse flex-shrink-0"></span>
+                        <span class="text-xs md:text-sm font-semibold text-gold-400 uppercase tracking-wider">iTeraCare 파동 온열 & 프놈펜 전문 마사지</span>
+                    </div>
+                    <h1 class="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5 sm:mb-6">
+                        <span class="nowrap-m">몸과 마음의 완벽한 회복,</span><br>
+                        <span class="nowrap-m text-gold-400">프놈펜 웰니스 & 라이프 케어</span>
+                    </h1>
+                    <p class="hero-desc text-base sm:text-lg md:text-xl text-gray-200 mb-7 sm:mb-8 leading-relaxed">
+                        최첨단 <strong class="text-gold-400 font-semibold">iTeraCare 테라헤르츠 파동 케어 ($20/시간)</strong>와 수련된 한의학 보조 침술, 사혈부항, 그리고 따뜻한 웰니스 휴식 라운지를 한 공간에서 경험해 보세요.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <a href="#booking" class="hero-btn btn-touch px-8 py-4 rounded-xl gold-gradient text-sage-900 font-bold text-lg shadow-lg hover:brightness-110 transition-all text-center">
+                            <i class="fa-regular fa-calendar-check mr-2"></i> 간편 예약하기
+                        </a>
+                        <a href="#services" class="hero-btn btn-touch px-8 py-4 rounded-xl bg-sage-800 border border-sage-500 text-white font-semibold text-lg hover:bg-sage-700 transition-all text-center">
+                            <i class="fa-solid fa-circle-info mr-2"></i> 케어 프로그램 안내
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK INFO STRIP -->
+        <section class="bg-sage-800 text-white py-5 sm:py-6 border-b border-gold-500/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
+                    <div class="p-2.5 sm:p-3 bg-sage-900/50 rounded-xl border border-sage-700">
+                        <i class="fa-solid fa-microchip text-gold-400 text-xl mb-1"></i>
+                        <p class="strip-label text-xs text-gray-300">첨단 파동 케어</p>
+                        <p class="strip-value text-sm font-bold text-white">iTeraCare 3-in-1</p>
+                    </div>
+                    <div class="p-2.5 sm:p-3 bg-sage-900/50 rounded-xl border border-sage-700">
+                        <i class="fa-solid fa-shield-halved text-gold-400 text-xl mb-1"></i>
+                        <p class="strip-label text-xs text-gray-300">안전성 강화</p>
+                        <p class="strip-value text-sm font-bold text-white">보조 침술 10% 원칙</p>
+                    </div>
+                    <div class="p-2.5 sm:p-3 bg-sage-900/50 rounded-xl border border-sage-700">
+                        <i class="fa-solid fa-mug-hot text-gold-400 text-xl mb-1"></i>
+                        <p class="strip-label text-xs text-gray-300">휴식 쉼터</p>
+                        <p class="strip-value text-sm font-bold text-white">무료 다도 & 웰니스 음료</p>
+                    </div>
+                    <div class="p-2.5 sm:p-3 bg-sage-900/50 rounded-xl border border-sage-700">
+                        <i class="fa-solid fa-clock text-gold-400 text-xl mb-1"></i>
+                        <p class="strip-label text-xs text-gray-300">영업 시간</p>
+                        <p class="strip-value text-sm font-bold text-white">09:00 - 21:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES GALLERY SECTION -->
+        <section id="services" class="py-14 md:py-24 bg-linen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Our Specialty Care</h2>
+                    <p class="section-title text-3xl md:text-4xl font-extrabold text-sage-800">4대 핵심 웰니스 케어 서비스</p>
+                    <p class="section-sub mt-4 text-gray-600 text-base">전문 테라피스트의 다년간 시술 임상 노하우와 현대 파동 헬스케어 기기의 시너지 효과를 경험해 보세요.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                    <!-- Service Card 1: General Massage (사진: 전신 마사지) -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:-translate-y-1 transition-all duration-300">
+                        <div class="relative h-48 overflow-hidden bg-sage-100">
+                            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="건강 마사지 - 전신 마사지 시술" loading="lazy" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-sage-800 text-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">기본 피로회복</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="card-title text-xl font-bold text-sage-900 mb-2">1. 건강 마사지</h3>
+                                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    뭉친 근육을 완화하고 전신 혈액 순환을 돕는 유기농 아로마 & 딥티슈 스트레칭 마사지 프로그램입니다.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-gray-500">60분 / 90분 코스</span>
+                                <span class="text-lg font-extrabold text-sage-800">$15 / $22</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2: iTeraCare Therapy (사진: 첨부하신 iTeraCare 시술 사진 일부) -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border-2 border-gold-500/60 flex flex-col hover:-translate-y-1 transition-all duration-300 relative">
+                        <div class="absolute top-3 left-3 z-10 bg-gold-500 text-sage-900 text-xs font-extrabold px-3 py-1 rounded-full shadow">BEST 대표케어</div>
+                        <div class="relative h-48 overflow-hidden bg-sage-100">
+                            <img src="data:image/jpeg;base64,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" alt="iTeraCare 테라헤르츠 파동 케어 시술 장면" loading="lazy" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-sage-800 text-white text-xs font-bold px-3 py-1 rounded-full shadow">파동 온열</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="card-title text-xl font-bold text-sage-900 mb-2">2. iTeraCare 파동 케어</h3>
+                                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    테라헤르츠 3-in-1 파동 에너지를 통해 체내 세포를 활성화하고 미세혈관을 확장해 무혈 통증케어를 제공합니다.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-gray-500">60분 시그니처</span>
+                                <span class="text-xl font-extrabold text-gold-600">$20 <span class="text-xs font-normal text-gray-500">/시간</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3: Auxiliary Acupuncture (사진: 침술) -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:-translate-y-1 transition-all duration-300">
+                        <div class="relative h-48 overflow-hidden bg-sage-100">
+                            <img src="https://images.unsplash.com/photo-1598555763574-dca77e10427e?auto=format&fit=crop&w=800&q=80" alt="보조 침술 - 침 시술" loading="lazy" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-sage-800 text-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">안전 케어</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="card-title text-xl font-bold text-sage-900 mb-2">3. 보조 침술 & 부항</h3>
+                                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    사전 문진 절차를 거쳐 10% 이하의 제한적 수칙을 엄격 준수하여 진행되는 시너지를 높이는 한방 부항 및 경락 보조 케어입니다.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-gray-500">마사지 추가 옵션</span>
+                                <span class="text-lg font-extrabold text-sage-800">+$10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 4: Relaxation Lounge (사진: 차 & 휴식) -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col hover:-translate-y-1 transition-all duration-300">
+                        <div class="relative h-48 overflow-hidden bg-sage-100">
+                            <img src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=800&q=80" alt="웰니스 라운지 - 따뜻한 차" loading="lazy" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-sage-800 text-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">휴식 공간</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="card-title text-xl font-bold text-sage-900 mb-2">4. 웰니스 라운지 & 카페</h3>
+                                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    시술 전후 편안히 쉴 수 있는 공간. 무료 와이파이, 따뜻한 인삼차 및 건강 비타민, 간단한 간식이 제공됩니다.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-gray-500">전 고객 이용가능</span>
+                                <span class="text-lg font-bold text-green-600">FREE / 서비스</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="py-14 md:py-24 bg-white border-t border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Transparent Pricing</h2>
+                    <p class="section-title text-3xl md:text-4xl font-extrabold text-sage-800">투명한 케어 & 유통 서비스 가격표</p>
+                    <p class="section-sub mt-4 text-gray-600 text-base">거품 없는 가격으로 최고의 웰니스 케어 경험을 제공합니다.</p>
+                </div>
+
+                <!-- Pricing Cards Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mb-10 md:mb-12">
+                    <!-- Pricing Card 1 -->
+                    <div class="bg-linen p-6 sm:p-8 rounded-3xl border border-gray-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-sage-800 bg-sage-100 px-3 py-1 rounded-full">Standard</span>
+                            <h3 class="price-title text-2xl font-bold text-sage-900 mt-4 mb-2">일반 건강 마사지</h3>
+                            <p class="text-sm text-gray-600 mb-6">전신 뭉친 피로를 풀어주는 수작업 건식/아로마 마사지</p>
+                            <div class="mb-6 space-y-2">
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-700 font-medium">60분 코스</span>
+                                    <span class="text-xl font-bold text-sage-800">$15</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-700 font-medium">90분 집중 코스</span>
+                                    <span class="text-xl font-bold text-sage-800">$22</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#booking" class="btn-touch w-full py-3 rounded-xl bg-sage-800 text-white font-bold hover:bg-sage-900 transition-colors text-center justify-center">
+                            예약 선택
+                        </a>
+                    </div>
+
+                    <!-- Pricing Card 2 (Featured) -->
+                    <div class="bg-sage-900 text-white p-6 sm:p-8 rounded-3xl border-2 border-gold-500 shadow-2xl relative flex flex-col justify-between transform lg:-translate-y-2 mt-3 lg:mt-0">
+                        <div class="absolute -top-4 right-6 sm:right-8 bg-gold-500 text-sage-900 font-extrabold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full shadow">
+                            추천 시그니처
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase text-gold-400 bg-sage-800 px-3 py-1 rounded-full border border-gold-500/30">Most Popular</span>
+                            <h3 class="price-title text-2xl font-bold text-white mt-4 mb-2">iTeraCare 파동 온열 케어</h3>
+                            <p class="text-sm text-gray-300 mb-6">테라헤르츠 3-in-1 미세혈관 확장 & 전신 생체 순환 요법</p>
+                            <div class="mb-6 space-y-3">
+                                <div class="flex justify-between items-center py-2 border-b border-sage-700">
+                                    <span class="text-gray-200 font-medium">iTeraCare 1시간 케어</span>
+                                    <span class="text-2xl font-extrabold text-gold-400">$20</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-sage-700">
+                                    <span class="text-gray-200 font-medium">프리미엄 90분 콤보 <span class="text-xs block text-gold-400">(파동+전신마사지)</span></span>
+                                    <span class="text-2xl font-extrabold text-gold-400">$30</span>
+                                </div>
+                            </div>
+                            <ul class="text-xs text-gray-300 space-y-2 mb-6">
+                                <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> 10단계 바디 블로잉 시술 포함</li>
+                                <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> 세포 활성화 및 미세혈관 확장 촉진</li>
+                            </ul>
+                        </div>
+                        <a href="#booking" class="btn-touch w-full py-3.5 rounded-xl gold-gradient text-sage-900 font-extrabold hover:brightness-110 transition-all text-center justify-center">
+                            시그니처 케어 예약
+                        </a>
+                    </div>
+
+                    <!-- Pricing Card 3 -->
+                    <div class="bg-linen p-6 sm:p-8 rounded-3xl border border-gray-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-sage-800 bg-sage-100 px-3 py-1 rounded-full">Add-ons & Shop</span>
+                            <h3 class="price-title text-2xl font-bold text-sage-900 mt-4 mb-2">보조 케어 & 웰니스 상품</h3>
+                            <p class="text-sm text-gray-600 mb-6">선택형 한방 케어 및 검증된 건강 식품 소매 유통</p>
+                            <div class="mb-6 space-y-2">
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-700 font-medium text-sm">보조 침술 / 부항 옵션</span>
+                                    <span class="text-lg font-bold text-sage-800">+$10</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-700 font-medium text-sm">고함량 비타민 C (1개)</span>
+                                    <span class="text-lg font-bold text-sage-800">$7 - $8</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-700 font-medium text-sm">프리미엄 한국 경옥고</span>
+                                    <span class="text-lg font-bold text-sage-800">$30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#booking" class="btn-touch w-full py-3 rounded-xl bg-sage-800 text-white font-bold hover:bg-sage-900 transition-colors text-center justify-center">
+                            문의 및 예약
+                        </a>
+                    </div>
+                </div>
+
+                <!-- iTeraCare Device Sale Banner -->
+                <div class="bg-gradient-to-r from-sage-800 to-sage-900 rounded-2xl p-5 sm:p-6 md:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-5 md:gap-6 shadow-xl">
+                    <div class="flex items-start sm:items-center space-x-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/20 border border-gold-500 flex items-center justify-center text-gold-400 text-xl sm:text-2xl flex-shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg sm:text-xl font-bold text-gold-400">iTeraCare 홈케어 기기 현지 유통 문의</h4>
+                            <p class="text-sm text-gray-300 mt-1">가정에서도 테라헤르츠 파동케어를 즐기세요. Classic ($580), Premium ($780), Pro ($1,050) 기기 구매 상담 서비스 제공</p>
+                        </div>
+                    </div>
+                    <a href="https://t.me/+855967540424" target="_blank" rel="noopener" class="btn-touch w-full md:w-auto whitespace-nowrap px-6 py-3 rounded-xl bg-gold-500 text-sage-900 font-bold hover:bg-gold-400 transition-colors">
+                        <i class="fa-brands fa-telegram mr-2"></i> 기기 구매 텔레그램 문의
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section id="booking" class="py-14 md:py-24 bg-sage-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-xl p-5 sm:p-10 border border-gray-100">
+                    <div class="text-center mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Online Reservation</span>
+                        <h2 class="section-title text-3xl font-extrabold text-sage-800 mt-1">실시간 케어 예약하기</h2>
+                        <p class="text-sm text-gray-600 mt-2">원하시는 날짜와 서비스를 선택하시면 담당 직원이 빠르게 확정 연락을 드립니다.</p>
+                    </div>
+
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label for="guest-name" class="block text-sm font-semibold text-gray-700 mb-2">성함 (Name)</label>
+                                <input type="text" id="guest-name" required placeholder="예: 홍길동 / Mr. John" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none">
+                            </div>
+
+                            <!-- Phone / Telegram -->
+                            <div>
+                                <label for="guest-phone" class="block text-sm font-semibold text-gray-700 mb-2">연락처 / 텔레그램 (Phone / Telegram)</label>
+                                <input type="tel" id="guest-phone" required placeholder="예: 096 7540 424" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none">
+                            </div>
+
+                            <!-- Date -->
+                            <div>
+                                <label for="booking-date" class="block text-sm font-semibold text-gray-700 mb-2">예약 희망 날짜 (Date)</label>
+                                <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none">
+                            </div>
+
+                            <!-- Time -->
+                            <div>
+                                <label for="booking-time" class="block text-sm font-semibold text-gray-700 mb-2">예약 희망 시간 (Time Slot)</label>
+                                <select id="booking-time" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none bg-white">
+                                    <option value="">시간을 선택하세요</option>
+                                    <option value="09:00">오전 09:00</option>
+                                    <option value="10:30">오전 10:30</option>
+                                    <option value="13:00">오후 01:00</option>
+                                    <option value="14:30">오후 02:30</option>
+                                    <option value="16:00">오후 04:00</option>
+                                    <option value="17:30">오후 05:30</option>
+                                    <option value="19:00">저녁 07:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Service Select -->
+                        <div>
+                            <label for="booking-service" class="block text-sm font-semibold text-gray-700 mb-2">케어 서비스 선택 (Select Service)</label>
+                            <select id="booking-service" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none bg-white">
+                                <option value="">원하시는 케어 프로그램을 선택해 주세요</option>
+                                <option value="iTeraCare 파동 케어 (60분 - $20)">iTeraCare 파동 온열 케어 (60분 - $20)</option>
+                                <option value="일반 건강 마사지 (60분 - $15)">일반 건강 마사지 (60분 - $15)</option>
+                                <option value="일반 건강 마사지 (90분 - $22)">일반 건강 마사지 (90분 - $22)</option>
+                                <option value="프리미엄 iTera+마사지 콤보 (90분 - $30)">프리미엄 iTera+마사지 콤보 (90분 - $30)</option>
+                                <option value="보조 침술/부항 추가 상담 (+ $10)">마사지 + 보조 침술/부항 옵션 상담 (+$10)</option>
+                            </select>
+                        </div>
+
+                        <!-- Memo -->
+                        <div>
+                            <label for="booking-memo" class="block text-sm font-semibold text-gray-700 mb-2">특이사항 및 집중 케어 요청 부위 (Optional)</label>
+                            <textarea id="booking-memo" rows="3" placeholder="예: 어깨 통증 집중 케어 요청, 2명 예약 등" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-sage-800 focus:border-transparent outline-none"></textarea>
+                        </div>
+
+                        <!-- Notification Box -->
+                        <div id="booking-alert" class="hidden p-4 rounded-xl bg-green-100 text-green-800 text-sm font-medium leading-relaxed">
+                            예약 내용이 복사되었습니다! 텔레그램 채팅창이 열리면 입력창을 길게 눌러 <strong>[붙여넣기]</strong> 후 전송해 주세요.
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
+                            <button type="submit" class="btn-touch w-full py-4 rounded-xl bg-sage-800 text-white font-bold text-base hover:bg-sage-900 transition-colors justify-center shadow-md">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> 예약 신청 완료하기
+                            </button>
+                            <button type="button" id="btn-telegram-direct" class="btn-touch w-full py-4 rounded-xl bg-blue-500 text-white font-bold text-base hover:bg-blue-600 transition-colors justify-center shadow-md">
+                                <i class="fa-brands fa-telegram mr-2"></i> 텔레그램 직통 메시지
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION & CONTACT SECTION -->
+        <section id="location" class="py-14 md:py-24 bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                    <!-- Info -->
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2 block">Visit Us</span>
+                        <h2 class="section-title text-3xl sm:text-4xl font-extrabold text-sage-800 mb-6">오시는 길 & 매장 정보</h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            프놈펜 센트럴마켓 및 나이트마켓 인근, 교통이 편리하고 주차가 원활한 짜또목 워킹스트리트 인근 웰니스 공간에서 여러분을 기다립니다.
+                        </p>
+
+                        <div class="space-y-6 text-gray-700">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center text-sage-800 flex-shrink-0 mt-1">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sage-900">매장 주소 (Address)</h4>
+                                    <p class="text-sm text-gray-600 mt-0.5">Phnom Penh, Chaktomuk Zone (Near Walking Street / Ice Factory Block), Cambodia</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center text-sage-800 flex-shrink-0 mt-1">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sage-900">영업시간 (Business Hours)</h4>
+                                    <p class="text-sm text-gray-600 mt-0.5">월요일 ~ 일요일 (연중무휴) : 09:00 AM - 09:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center text-sage-800 flex-shrink-0 mt-1">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sage-900">전화 & 텔레그램 문의 (Contact)</h4>
+                                    <p class="text-sm text-gray-600 mt-0.5">전화·텔레그램: <a href="tel:0967540424" class="text-sage-800 font-bold underline">096 7540 424</a> (캄보디아어 / 한국어 응대 가능)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                            <a href="tel:0967540424" class="btn-touch px-6 py-3 rounded-xl bg-sage-800 text-white font-bold hover:bg-sage-900 transition-colors">
+                                <i class="fa-solid fa-phone mr-2"></i> 즉시 전화 걸기
+                            </a>
+                            <a href="https://t.me/+855967540424" target="_blank" rel="noopener" class="btn-touch px-6 py-3 rounded-xl border-2 border-sage-800 text-sage-800 font-bold hover:bg-sage-100 transition-colors">
+                                <i class="fa-brands fa-telegram mr-2"></i> 텔레그램 상담
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="bg-gray-100 rounded-3xl overflow-hidden shadow-lg border border-gray-200 h-72 sm:h-80 md:h-96 relative flex items-center justify-center">
+                        <iframe
+                            class="w-full h-full border-0"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.7758362483827!2d104.9282!3d11.5685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109513dc77a83d7%3A0x62973f76906a237f!2sChaktomuk%2C%20Phnom%20Penh%2C%20Cambodia!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-sage-900 text-gray-400 py-10 md:py-12 border-t border-sage-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-5 md:space-y-0">
+                <!-- Logo & Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center text-sage-900 font-bold flex-shrink-0">
+                        <i class="fa-solid fa-leaf text-sm"></i>
+                    </div>
+                    <span class="footer-brand text-white font-bold tracking-tight text-lg">Phnom Penh Wellness & Life Care Center</span>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-xs text-gray-400 text-center md:text-right">
+                    <p>&copy; 2026 Phnom Penh Wellness & Life Care Center. All rights reserved.</p>
+                    <p class="mt-1 text-gray-400">Operation & Management: SHON & TRENG SINAT Partnership</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY BOTTOM BAR (Optimized for Mobile/Samsung Galaxy) -->
+    <div class="mobile-bar fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 pt-2 px-2 md:hidden flex items-center justify-around shadow-2xl">
+        <a href="#services" class="flex flex-col items-center justify-center text-sage-800 px-3 py-1">
+            <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+            <span class="text-xs font-semibold mt-1">서비스</span>
+        </a>
+        <a href="#pricing" class="flex flex-col items-center justify-center text-sage-800 px-3 py-1">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-xs font-semibold mt-1">가격표</span>
+        </a>
+        <a href="#booking" class="btn-touch px-5 py-2.5 rounded-full gold-gradient text-sage-900 font-extrabold text-xs shadow-md">
+            <i class="fa-regular fa-calendar-check mr-1.5"></i> 즉시 예약
+        </a>
+        <a href="tel:0967540424" class="flex flex-col items-center justify-center text-sage-800 px-3 py-1">
+            <i class="fa-solid fa-phone text-lg"></i>
+            <span class="text-xs font-semibold mt-1">전화</span>
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 텔레그램 연결 번호: 096 7540 424  →  국제번호 +855 96 7540 424
+            const TELEGRAM_LINK = 'https://t.me/+855967540424';
+
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            menuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }
+            });
+
+            // Close mobile menu on link click
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            // Set default date to today in reservation form
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            // Reservation Form Handling
+            const bookingForm = document.getElementById('reservation-form');
+            const bookingAlert = document.getElementById('booking-alert');
+            const telegramBtn = document.getElementById('btn-telegram-direct');
+
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('guest-name').value;
+                const phone = document.getElementById('guest-phone').value;
+                const date = document.getElementById('booking-date').value;
+                const time = document.getElementById('booking-time').value;
+                const service = document.getElementById('booking-service').value;
+                const memo = document.getElementById('booking-memo').value;
+
+                bookingAlert.classList.remove('hidden');
+                bookingAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                sendToTelegram(name, phone, date, time, service, memo);
+            });
+
+            telegramBtn.addEventListener('click', function() {
+                const name = document.getElementById('guest-name').value || "고객";
+                const phone = document.getElementById('guest-phone').value || "연락처 미입력";
+                const date = document.getElementById('booking-date').value || "날짜 미선택";
+                const time = document.getElementById('booking-time').value || "시간 미선택";
+                const service = document.getElementById('booking-service').value || "서비스 미선택";
+                const memo = document.getElementById('booking-memo').value || "없음";
+
+                bookingAlert.classList.remove('hidden');
+                sendToTelegram(name, phone, date, time, service, memo);
+            });
+
+            // 클립보드 복사 (실패 시 구형 방식으로 대체)
+            function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+                }
+                legacyCopy(text);
+                return Promise.resolve();
+            }
+            function legacyCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(ta);
+            }
+
+            // 전화번호 링크(t.me/+번호)는 메시지 자동입력을 지원하지 않으므로
+            // 예약 내용을 복사한 뒤 텔레그램 채팅을 열어 붙여넣기 하도록 처리
+            function sendToTelegram(name, phone, date, time, service, memo) {
+                const text = `[프놈펜 웰니스 샵 신규 예약 문의]\n\n• 성함: ${name}\n• 연락처: ${phone}\n• 예약일: ${date}\n• 예약시간: ${time}\n• 신청서비스: ${service}\n• 메모: ${memo}\n• 고객 언어: ${window.__langName || '한국어'}`;
+                copyText(text).then(() => {
+                    window.open(TELEGRAM_LINK, '_blank');
+                });
+            }
+        });
+    </script>
+
+    <!-- 언어 선택 (한국어 / English / ភាសាខ្មែរ) -->
+    <script>
+    (function () {
+        var T = {"홈": ["Home", "ទំព័រដើម"], "(Home)": ["", ""], "케어 서비스": ["Services", "សេវាកម្ម"], "(Services)": ["", ""], "가격표": ["Pricing", "តម្លៃ"], "(Pricing)": ["", ""], "예약하기": ["Booking", "កក់ម៉ោង"], "(Reservation)": ["", ""], "오시는 길": ["Location", "ទីតាំង"], "(Location)": ["", ""], "전화 문의 (096 7540 424)": ["Call Us (096 7540 424)", "ទូរស័ព្ទ (096 7540 424)"], "iTeraCare 파동 온열 & 프놈펜 전문 마사지": ["iTeraCare Wave Heat Care & Phnom Penh Specialty Massage", "ការថែទាំកំដៅរលក iTeraCare និងម៉ាស្សាឯកទេសភ្នំពេញ"], "몸과 마음의 완벽한 회복,": ["Complete recovery of body and mind,", "ការជាសះស្បើយពេញលេញនៃកាយ និងចិត្ត"], "프놈펜 웰니스 & 라이프 케어": ["Phnom Penh Wellness & Life Care", "សុខភាព និងថែទាំជីវិត ភ្នំពេញ"], "최첨단": ["Experience cutting-edge", "ទទួលបានបទពិសោធន៍ជាមួយ"], "iTeraCare 테라헤르츠 파동 케어 ($20/시간)": ["iTeraCare Terahertz Wave Care ($20/hour)", "ការថែទាំរលកតេរ៉ាហឺត iTeraCare ($20/ម៉ោង)"], "와 수련된 한의학 보조 침술, 사혈부항, 그리고 따뜻한 웰니스 휴식 라운지를 한 공간에서 경험해 보세요.": [", skilled auxiliary acupuncture and cupping rooted in Korean medicine, and a warm wellness relaxation lounge, all under one roof.", " និងការចាក់ម្ជុលជំនួយ ការជក់កែវ (Cupping) ព្រមទាំងបន្ទប់សម្រាកសុខភាពដ៏កក់ក្តៅ ទាំងអស់នៅកន្លែងតែមួយ។"], "간편 예약하기": ["Book Now", "កក់ម៉ោងឥឡូវនេះ"], "케어 프로그램 안내": ["View Care Programs", "មើលកម្មវិធីថែទាំ"], "첨단 파동 케어": ["Advanced wave care", "ការថែទាំរលកទំនើប"], "안전성 강화": ["Enhanced safety", "សុវត្ថិភាពខ្ពស់"], "보조 침술 10% 원칙": ["10% auxiliary acupuncture rule", "ច្បាប់ម្ជុលជំនួយ ១០%"], "휴식 쉼터": ["Relaxation lounge", "កន្លែងសម្រាក"], "무료 다도 & 웰니스 음료": ["Free tea & wellness drinks", "តែ និងភេសជ្ជៈសុខភាពឥតគិតថ្លៃ"], "영업 시간": ["Opening hours", "ម៉ោងបើក"], "Our Specialty Care": [null, "សេវាកម្មពិសេសរបស់យើង"], "4대 핵심 웰니스 케어 서비스": ["4 Signature Wellness Care Services", "សេវាថែទាំសុខភាពសំខាន់ទាំង ៤"], "전문 테라피스트의 다년간 시술 임상 노하우와 현대 파동 헬스케어 기기의 시너지 효과를 경험해 보세요.": ["Experience the synergy of our therapists' years of hands-on clinical know-how and modern wave healthcare technology.", "សូមទទួលបទពិសោធន៍នៃភាពរួមគ្នារវាងបទពិសោធន៍ព្យាបាលរបស់អ្នកព្យាបាលជំនាញ និងឧបករណ៍សុខភាពរលកទំនើប។"], "기본 피로회복": ["Basic fatigue relief", "សម្រាលអស់កម្លាំង"], "1. 건강 마사지": ["1. Health Massage", "១. ម៉ាស្សាសុខភាព"], "뭉친 근육을 완화하고 전신 혈액 순환을 돕는 유기농 아로마 & 딥티슈 스트레칭 마사지 프로그램입니다.": ["An organic aroma & deep-tissue stretching massage program that eases tight muscles and boosts whole-body circulation.", "កម្មវិធីម៉ាស្សាអារ៉ូម៉ាសរីរាង្គ និងម៉ាស្សាសាច់ដុំជ្រៅ ជួយសម្រាលសាច់ដុំតឹង និងជួយឱ្យឈាមរត់ទូទាំងរាងកាយ។"], "60분 / 90분 코스": ["60 / 90 min courses", "វគ្គ ៦០ / ៩០ នាទី"], "BEST 대표케어": ["BEST Signature Care", "BEST សេវាសំខាន់"], "파동 온열": ["Wave heat", "កំដៅរលក"], "2. iTeraCare 파동 케어": ["2. iTeraCare Wave Care", "២. ការថែទាំរលក iTeraCare"], "테라헤르츠 3-in-1 파동 에너지를 통해 체내 세포를 활성화하고 미세혈관을 확장해 무혈 통증케어를 제공합니다.": ["Terahertz 3-in-1 wave energy activates cells and dilates micro-vessels to provide non-invasive, bloodless pain care.", "ថាមពលរលកតេរ៉ាហឺត ៣-in-១ ជួយធ្វើឱ្យកោសិកាសកម្ម និងពង្រីកសរសៃឈាមតូចៗ ដើម្បីថែទាំការឈឺចាប់ដោយមិនចាំបាច់ហូរឈាម។"], "60분 시그니처": ["60-min signature", "វគ្គសំខាន់ ៦០ នាទី"], "/시간": ["/hour", "/ម៉ោង"], "안전 케어": ["Safe care", "ថែទាំដោយសុវត្ថិភាព"], "3. 보조 침술 & 부항": ["3. Auxiliary Acupuncture & Cupping", "៣. ម្ជុលជំនួយ និងការជក់កែវ (Cupping)"], "사전 문진 절차를 거쳐 10% 이하의 제한적 수칙을 엄격 준수하여 진행되는 시너지를 높이는 한방 부항 및 경락 보조 케어입니다.": ["Complementary cupping and meridian care that boosts synergy, performed only after a pre-screening interview and strictly within a limited 10% rule.", "ការថែទាំជំនួយដោយជក់កែវ (Cupping) និងខ្សែថាមពល ដើម្បីបង្កើនប្រសិទ្ធភាព ធ្វើបន្ទាប់ពីសួរសុខភាពជាមុន និងអនុវត្តតាមច្បាប់កំណត់ ១០% យ៉ាងតឹងរ៉ឹង។"], "마사지 추가 옵션": ["Massage add-on", "ជម្រើសបន្ថែមលើម៉ាស្សា"], "휴식 공간": ["Relaxation space", "កន្លែងសម្រាក"], "4. 웰니스 라운지 & 카페": ["4. Wellness Lounge & Café", "៤. បន្ទប់សម្រាកសុខភាព និងកាហ្វេ"], "시술 전후 편안히 쉴 수 있는 공간. 무료 와이파이, 따뜻한 인삼차 및 건강 비타민, 간단한 간식이 제공됩니다.": ["A comfortable space to rest before and after treatment, with free Wi-Fi, warm ginseng tea, health vitamins and light snacks.", "កន្លែងសម្រាកស្រួលមុន និងក្រោយព្យាបាល មាន Wi-Fi ឥតគិតថ្លៃ តែជីនសិនក្តៅ វីតាមីនសុខភាព និងអាហារស្រាល។"], "전 고객 이용가능": ["Open to all guests", "អតិថិជនទាំងអស់អាចប្រើបាន"], "FREE / 서비스": ["FREE / Complimentary", "ឥតគិតថ្លៃ"], "Transparent Pricing": [null, "តម្លៃច្បាស់លាស់"], "투명한 케어 & 유통 서비스 가격표": ["Transparent Care & Retail Price List", "តារាងតម្លៃសេវាថែទាំ និងផលិតផលដែលច្បាស់លាស់"], "거품 없는 가격으로 최고의 웰니스 케어 경험을 제공합니다.": ["Premium wellness care at honest, no-frills prices.", "ផ្តល់បទពិសោធន៍ថែទាំសុខភាពល្អបំផុតក្នុងតម្លៃសមរម្យ។"], "Standard": [null, "ស្តង់ដារ"], "일반 건강 마사지": ["General Health Massage", "ម៉ាស្សាសុខភាពទូទៅ"], "전신 뭉친 피로를 풀어주는 수작업 건식/아로마 마사지": ["Hands-on dry / aroma massage that releases full-body fatigue", "ម៉ាស្សាដោយដៃ (ស្ងួត/អារ៉ូម៉ា) ដើម្បីសម្រាលអស់កម្លាំងទូទាំងរាងកាយ"], "60분 코스": ["60-min course", "វគ្គ ៦០ នាទី"], "90분 집중 코스": ["90-min intensive course", "វគ្គពង្រឹង ៩០ នាទី"], "예약 선택": ["Select & Book", "ជ្រើសរើស និងកក់"], "추천 시그니처": ["Recommended Signature", "សេវាណែនាំ"], "Most Popular": [null, "ពេញនិយមបំផុត"], "iTeraCare 파동 온열 케어": ["iTeraCare Wave Heat Care", "ការថែទាំកំដៅរលក iTeraCare"], "테라헤르츠 3-in-1 미세혈관 확장 & 전신 생체 순환 요법": ["Terahertz 3-in-1 micro-vessel dilation & whole-body circulation therapy", "ការព្យាបាលតេរ៉ាហឺត ៣-in-១ ពង្រីកសរសៃឈាមតូចៗ និងជួយឈាមរត់ទូទាំងរាងកាយ"], "iTeraCare 1시간 케어": ["iTeraCare 1-hour care", "ការថែទាំ iTeraCare ១ ម៉ោង"], "프리미엄 90분 콤보": ["Premium 90-min Combo", "កញ្ចប់ព្រីមៀម ៩០ នាទី"], "(파동+전신마사지)": ["(Wave + full-body massage)", "(រលក + ម៉ាស្សាទូទាំងរាងកាយ)"], "10단계 바디 블로잉 시술 포함": ["Includes 10-step body blowing treatment", "រួមមានការផ្លុំរាងកាយ ១០ ជំហាន"], "세포 활성화 및 미세혈관 확장 촉진": ["Promotes cell activation & micro-vessel dilation", "ជួយធ្វើឱ្យកោសិកាសកម្ម និងពង្រីកសរសៃឈាមតូចៗ"], "시그니처 케어 예약": ["Book Signature Care", "កក់សេវាសំខាន់"], "Add-ons & Shop": [null, "បន្ថែម និងហាង"], "보조 케어 & 웰니스 상품": ["Add-on Care & Wellness Products", "ការថែទាំបន្ថែម និងផលិតផលសុខភាព"], "선택형 한방 케어 및 검증된 건강 식품 소매 유통": ["Optional herbal-medicine care and retail of verified health foods", "ការថែទាំបែបឱសថបូរាណជម្រើស និងលក់រាយអាហារសុខភាពដែលបានផ្ទៀងផ្ទាត់"], "보조 침술 / 부항 옵션": ["Auxiliary acupuncture / cupping option", "ជម្រើសម្ជុលជំនួយ / ជក់កែវ"], "고함량 비타민 C (1개)": ["High-dose Vitamin C (1 pc)", "វីតាមីន C កម្រិតខ្ពស់ (១)"], "프리미엄 한국 경옥고": ["Premium Korean Gyeongokgo", "គ្យុងអុកកូ (Gyeongokgo) កូរ៉េព្រីមៀម"], "문의 및 예약": ["Inquire & Book", "សាកសួរ និងកក់"], "iTeraCare 홈케어 기기 현지 유통 문의": ["iTeraCare Home-Care Device: Local Distribution Inquiries", "សាកសួរអំពីការចែកចាយឧបករណ៍ថែទាំផ្ទះ iTeraCare"], "가정에서도 테라헤르츠 파동케어를 즐기세요. Classic ($580), Premium ($780), Pro ($1,050) 기기 구매 상담 서비스 제공": ["Enjoy terahertz wave care at home too. Purchase consultation available for Classic ($580), Premium ($780) and Pro ($1,050) devices.", "ទទួលបានការថែទាំរលកតេរ៉ាហឺតនៅផ្ទះ។ មានសេវាប្រឹក្សាទិញឧបករណ៍ Classic ($580) Premium ($780) និង Pro ($1,050)។"], "기기 구매 텔레그램 문의": ["Ask about devices on Telegram", "សាកសួរតាម Telegram"], "Online Reservation": [null, "កក់តាមអ៊ីនធឺណិត"], "실시간 케어 예약하기": ["Book Your Care Now", "កក់សេវាថែទាំរបស់អ្នក"], "원하시는 날짜와 서비스를 선택하시면 담당 직원이 빠르게 확정 연락을 드립니다.": ["Choose your preferred date and service and our staff will contact you quickly to confirm.", "សូមជ្រើសរើសថ្ងៃ និងសេវាដែលអ្នកចង់បាន បុគ្គលិករបស់យើងនឹងទាក់ទងអ្នកដើម្បីបញ្ជាក់យ៉ាងឆាប់រហ័ស។"], "성함 (Name)": ["Name", "ឈ្មោះ"], "연락처 / 텔레그램 (Phone / Telegram)": ["Phone / Telegram", "លេខទូរស័ព្ទ / Telegram"], "예약 희망 날짜 (Date)": ["Preferred date", "ថ្ងៃដែលចង់កក់"], "예약 희망 시간 (Time Slot)": ["Preferred time", "ម៉ោងដែលចង់កក់"], "케어 서비스 선택 (Select Service)": ["Select service", "ជ្រើសរើសសេវា"], "특이사항 및 집중 케어 요청 부위 (Optional)": ["Notes & areas needing focus (optional)", "កំណត់សម្គាល់ និងតំបន់ដែលចង់ឱ្យយកចិត្តទុកដាក់ (ស្រេចចិត្ត)"], "시간을 선택하세요": ["Select a time", "សូមជ្រើសរើសម៉ោង"], "오전 09:00": ["09:00 AM", "០៩:០០ ព្រឹក"], "오전 10:30": ["10:30 AM", "១០:៣០ ព្រឹក"], "오후 01:00": ["01:00 PM", "០១:០០ រសៀល"], "오후 02:30": ["02:30 PM", "០២:៣០ រសៀល"], "오후 04:00": ["04:00 PM", "០៤:០០ រសៀល"], "오후 05:30": ["05:30 PM", "០៥:៣០ ល្ងាច"], "저녁 07:00": ["07:00 PM", "០៧:០០ ល្ងាច"], "원하시는 케어 프로그램을 선택해 주세요": ["Please choose a care program", "សូមជ្រើសរើសកម្មវិធីថែទាំ"], "iTeraCare 파동 온열 케어 (60분 - $20)": ["iTeraCare Wave Heat Care (60 min - $20)", "ការថែទាំកំដៅរលក iTeraCare (៦០ នាទី - $20)"], "일반 건강 마사지 (60분 - $15)": ["General Health Massage (60 min - $15)", "ម៉ាស្សាសុខភាពទូទៅ (៦០ នាទី - $15)"], "일반 건강 마사지 (90분 - $22)": ["General Health Massage (90 min - $22)", "ម៉ាស្សាសុខភាពទូទៅ (៩០ នាទី - $22)"], "프리미엄 iTera+마사지 콤보 (90분 - $30)": ["Premium iTera + Massage Combo (90 min - $30)", "កញ្ចប់ព្រីមៀម iTera + ម៉ាស្សា (៩០ នាទី - $30)"], "마사지 + 보조 침술/부항 옵션 상담 (+$10)": ["Massage + auxiliary acupuncture/cupping consultation (+$10)", "ម៉ាស្សា + ពិគ្រោះម្ជុលជំនួយ/ជក់កែវ (+$10)"], "예약 내용이 복사되었습니다! 텔레그램 채팅창이 열리면 입력창을 길게 눌러": ["Your booking details have been copied! When the Telegram chat opens, long-press the message box and", "ព័ត៌មានកក់ត្រូវបានចម្លងរួចហើយ! នៅពេលផ្ទាំងជជែក Telegram បើក សូមចុចសង្កត់លើប្រអប់សារ ហើយ"], "[붙여넣기]": ["[Paste]", "[បិទភ្ជាប់]"], "후 전송해 주세요.": ["then send it.", "រួចផ្ញើ។"], "예약 신청 완료하기": ["Submit Reservation", "បញ្ជូនការកក់"], "텔레그램 직통 메시지": ["Message via Telegram", "ផ្ញើសារតាម Telegram"], "Visit Us": [null, "ចូលមកជួបយើង"], "오시는 길 & 매장 정보": ["Directions & Store Info", "ទីតាំង និងព័ត៌មានហាង"], "프놈펜 센트럴마켓 및 나이트마켓 인근, 교통이 편리하고 주차가 원활한 짜또목 워킹스트리트 인근 웰니스 공간에서 여러분을 기다립니다.": ["Near Phnom Penh's Central Market and Night Market, with easy access and convenient parking, our wellness space by the Chaktomuk walking street awaits you.", "ស្ថិតនៅជិតផ្សារធំថ្មី និងផ្សារយប់ភ្នំពេញ ដែលមានការធ្វើដំណើរងាយស្រួល និងចំណតសមរម្យ ទីតាំងសុខភាពរបស់យើងនៅជិតផ្លូវថ្មើរជើងចតុមុខកំពុងរង់ចាំអ្នក។"], "매장 주소 (Address)": ["Address", "អាសយដ្ឋាន"], "Phnom Penh, Chaktomuk Zone (Near Walking Street / Ice Factory Block), Cambodia": [null, "ភ្នំពេញ តំបន់ចតុមុខ (ជិតផ្លូវថ្មើរជើង / ប្លុកសហគ្រាសទឹកកក) កម្ពុជា"], "영업시간 (Business Hours)": ["Business Hours", "ម៉ោងធ្វើការ"], "월요일 ~ 일요일 (연중무휴) : 09:00 AM - 09:00 PM": ["Monday - Sunday (open all year) : 09:00 AM - 09:00 PM", "ច័ន្ទ ដល់ អាទិត្យ (បើកជារៀងរាល់ថ្ងៃ) : ០៩:០០ ព្រឹក - ០៩:០០ យប់"], "전화 & 텔레그램 문의 (Contact)": ["Phone & Telegram (Contact)", "ទូរស័ព្ទ និង Telegram"], "전화·텔레그램:": ["Phone / Telegram:", "ទូរស័ព្ទ / Telegram:"], "(캄보디아어 / 한국어 응대 가능)": ["(Khmer / Korean spoken)", "(និយាយភាសាខ្មែរ / កូរ៉េ)"], "즉시 전화 걸기": ["Call Now", "ហៅឥឡូវនេះ"], "텔레그램 상담": ["Chat on Telegram", "ប្រឹក្សាតាម Telegram"], "서비스": ["Services", "សេវា"], "즉시 예약": ["Book Now", "កក់ឥឡូវ"], "전화": ["Call", "ទូរស័ព្ទ"], "더인사이드 허브": ["The Inside Hub", "The Inside Hub"]};
+        var ATTR = {"예: 홍길동 / Mr. John": ["e.g. Mr. John", "ឧ. លោក ចន"], "예: 096 7540 424": ["e.g. 096 7540 424", "ឧ. 096 7540 424"], "예: 어깨 통증 집중 케어 요청, 2명 예약 등": ["e.g. Focus on shoulder pain, booking for 2 people", "ឧ. ព្យាបាលឈឺស្មាជាពិសេស កក់សម្រាប់ ២ នាក់ ។ល។"], "건강 마사지 - 전신 마사지 시술": ["Health massage - full-body massage", "ម៉ាស្សាសុខភាព - ម៉ាស្សាទូទាំងរាងកាយ"], "iTeraCare 테라헤르츠 파동 케어 시술 장면": ["iTeraCare terahertz wave care session", "ការព្យាបាលរលកតេរ៉ាហឺត iTeraCare"], "보조 침술 - 침 시술": ["Auxiliary acupuncture", "ការចាក់ម្ជុលជំនួយ"], "웰니스 라운지 - 따뜻한 차": ["Wellness lounge - warm tea", "បន្ទប់សម្រាកសុខភាព - តែក្តៅ"]};
+        var TITLE_KEY = "Phnom Penh Wellness & Life Care Center - 프놈펜 웰니스 & 라이프 케어 센터", TITLE = ["Phnom Penh Wellness & Life Care Center", "មជ្ឈមណ្ឌលសុខភាព និងថែទាំជីវិត ភ្នំពេញ | Phnom Penh Wellness & Life Care Center"];
+        var NAMES = { ko: '한국어', en: 'English', km: 'ភាសាខ្មែរ' };
+        var CODES = { ko: 'KO', en: 'EN', km: 'ខ្មែរ' };
+
+        // 번역 대상 텍스트 노드 수집 (원문 보관)
+        var nodes = [];
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+                var p = n.parentElement;
+                if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT;
+                return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+        });
+        while (walker.nextNode()) {
+            var n = walker.currentNode, orig = n.nodeValue, key = orig.trim();
+            if (T[key]) {
+                nodes.push({ node: n, orig: orig, key: key,
+                             lead: orig.match(/^\s*/)[0], trail: orig.match(/\s*$/)[0] });
+            }
+        }
+        var attrEls = [];
+        document.querySelectorAll('[placeholder], img[alt]').forEach(function (el) {
+            var name = el.hasAttribute('placeholder') ? 'placeholder' : 'alt';
+            var orig = el.getAttribute(name);
+            if (ATTR[orig]) attrEls.push({ el: el, name: name, orig: orig });
+        });
+
+        var btn = document.getElementById('lang-btn');
+        var menu = document.getElementById('lang-menu');
+        var cur = document.getElementById('lang-current');
+
+        function apply(lang) {
+            var i = lang === 'en' ? 0 : 1;
+            nodes.forEach(function (o) {
+                if (lang === 'ko') { o.node.nodeValue = o.orig; return; }
+                var v = T[o.key][i];
+                o.node.nodeValue = (v === null || v === undefined) ? o.orig : o.lead + v + o.trail;
+            });
+            attrEls.forEach(function (o) {
+                o.el.setAttribute(o.name, lang === 'ko' ? o.orig : ATTR[o.orig][i]);
+            });
+            document.title = lang === 'ko' ? TITLE_KEY : TITLE[i];
+            document.documentElement.lang = lang;
+            window.__lang = lang;
+            window.__langName = NAMES[lang];
+            cur.textContent = CODES[lang];
+            menu.querySelectorAll('.lang-opt').forEach(function (b) {
+                b.querySelector('.fa-check').classList.toggle('hidden', b.dataset.lang !== lang);
+            });
+            try { localStorage.setItem('site-lang', lang); } catch (e) {}
+        }
+
+        function closeMenu() { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        menu.querySelectorAll('.lang-opt').forEach(function (b) {
+            b.addEventListener('click', function () { apply(b.dataset.lang); closeMenu(); });
+        });
+        document.addEventListener('click', function (e) { if (!e.target.closest('#lang-wrap')) closeMenu(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+        // 초기 언어: ?lang=en|km|ko  >  저장된 선택  >  한국어
+        var start = 'ko';
+        try {
+            var q = new URLSearchParams(location.search).get('lang');
+            var saved = localStorage.getItem('site-lang');
+            start = (q && NAMES[q]) ? q : (saved && NAMES[saved]) ? saved : 'ko';
+        } catch (e) {}
+        apply(start);
+    })();
+    </script>
+
+    <!-- 플로팅 도구: 전체화면 / 맨위로 / 맨아래로 -->
+    <div class="float-tools" id="float-tools">
+        <button type="button" id="fs-btn" class="float-btn" aria-label="전체화면" title="전체화면">
+            <i class="fa-solid fa-expand" id="fs-icon"></i>
+        </button>
+        <button type="button" id="top-btn" class="float-btn" aria-label="맨 위로" title="맨 위로">
+            <i class="fa-solid fa-angles-up"></i>
+        </button>
+        <button type="button" id="bottom-btn" class="float-btn" aria-label="맨 아래로" title="맨 아래로">
+            <i class="fa-solid fa-angles-down"></i>
+        </button>
+    </div>
+
+    <script>
+    (function () {
+        var fsBtn = document.getElementById('fs-btn'),
+            fsIcon = document.getElementById('fs-icon'),
+            topBtn = document.getElementById('top-btn'),
+            botBtn = document.getElementById('bottom-btn');
+        var root = document.documentElement;
+
+        var LABELS = {
+            ko: { fs: '전체화면', fsExit: '전체화면 해제', top: '맨 위로', bottom: '맨 아래로', back: '더인사이드 허브로 돌아가기' },
+            en: { fs: 'Fullscreen', fsExit: 'Exit fullscreen', top: 'Back to top', bottom: 'Go to bottom', back: 'Back to The Inside Hub' },
+            km: { fs: 'ពេញអេក្រង់', fsExit: 'ចេញពីពេញអេក្រង់', top: 'ទៅកំពូល', bottom: 'ទៅបាតទំព័រ', back: 'ត្រឡប់ទៅ The Inside Hub' }
+        };
+
+        // ---- 전체화면 ----
+        function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+        var canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+        if (!canFs) { fsBtn.style.display = 'none'; }   // 아이폰 사파리처럼 지원 안 되는 기기에서는 숨김
+
+        fsBtn.addEventListener('click', function () {
+            if (fsElement()) {
+                (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            } else {
+                var p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+                if (p && p.catch) p.catch(function () {});
+            }
+        });
+
+        function labels() { return LABELS[root.lang] || LABELS.ko; }
+        function refreshFs() {
+            var on = !!fsElement(), L = labels();
+            fsIcon.className = 'fa-solid ' + (on ? 'fa-compress' : 'fa-expand');
+            fsBtn.setAttribute('aria-label', on ? L.fsExit : L.fs);
+            fsBtn.title = on ? L.fsExit : L.fs;
+        }
+        document.addEventListener('fullscreenchange', refreshFs);
+        document.addEventListener('webkitfullscreenchange', refreshFs);
+
+        // ---- 맨위 / 맨아래 ----
+        function pageBottom() { return Math.max(document.body.scrollHeight, root.scrollHeight) - window.innerHeight; }
+        topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        botBtn.addEventListener('click', function () { window.scrollTo({ top: pageBottom(), behavior: 'smooth' }); });
+
+        // 이미 맨위/맨아래에 있으면 해당 버튼을 살짝 흐리게
+        function refreshDim() {
+            var y = window.pageYOffset || root.scrollTop;
+            topBtn.classList.toggle('is-dim', y < 80);
+            botBtn.classList.toggle('is-dim', y > pageBottom() - 80);
+        }
+        window.addEventListener('scroll', refreshDim, { passive: true });
+        window.addEventListener('resize', refreshDim);
+
+        // ---- 언어 선택과 연동 (버튼 설명 문구) ----
+        function refreshLang() {
+            var L = labels();
+            topBtn.setAttribute('aria-label', L.top);  topBtn.title = L.top;
+            ['back-inside', 'back-inside-bar'].forEach(function (id) {
+                var bk = document.getElementById(id);
+                if (bk) { bk.setAttribute('aria-label', L.back); bk.title = L.back; }
+            });
+            botBtn.setAttribute('aria-label', L.bottom); botBtn.title = L.bottom;
+            refreshFs();
+        }
+        new MutationObserver(refreshLang).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+        refreshLang();
+        refreshDim();
+        window.addEventListener('load', refreshDim);
+    })();
+    </script>
+</body>
+</html>
