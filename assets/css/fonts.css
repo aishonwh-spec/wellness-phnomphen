@@ -1,0 +1,15 @@
+/* Self-hosted fonts: Inter (SIL OFL 1.1), Noto Sans Khmer (SIL OFL 1.1) via Fontsource */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Khmer';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Khmer';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Khmer';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Khmer';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-700-normal.woff2) format('woff2')}
+/* alias used by the Tailwind font stack */
+@font-face{font-family:'Noto Sans KH';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans KH';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans KH';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans KH';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/noto-sans-khmer-khmer-700-normal.woff2) format('woff2')}
